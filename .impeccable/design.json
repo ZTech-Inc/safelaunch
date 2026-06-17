@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-14T00:00:00Z",
+  "title": "Design System: SafeLaunch",
+  "creative_north_star": "The locksmith's quiet back room, where the proof is already on the table.",
+  "canonical_oklch": {
+    "ground-dark": "oklch(0.21 0.022 60)",
+    "ground-dark-raised": "oklch(0.26 0.024 62)",
+    "ground-dark-sunken": "oklch(0.17 0.020 58)",
+    "primary-green": "oklch(0.62 0.085 168)",
+    "primary-green-deep": "oklch(0.48 0.075 168)",
+    "primary-green-soft": "oklch(0.70 0.06 168)",
+    "honey": "oklch(0.78 0.115 75)",
+    "honey-deep": "oklch(0.62 0.12 70)",
+    "honey-text": "oklch(0.55 0.115 68)",
+    "coral": "oklch(0.60 0.16 32)",
+    "coral-deep": "oklch(0.50 0.155 32)",
+    "coral-soft": "oklch(0.72 0.12 33)",
+    "cream-text": "oklch(0.94 0.012 75)",
+    "cream-text-muted": "oklch(0.74 0.015 72)",
+    "page-light": "oklch(0.96 0.012 80)",
+    "panel-light": "oklch(0.985 0.008 85)",
+    "panel-light-sunken": "oklch(0.93 0.013 80)",
+    "ink-light": "oklch(0.26 0.018 60)",
+    "ink-light-muted": "oklch(0.46 0.016 64)",
+    "border-light": "oklch(0.89 0.012 78)",
+    "border-dark": "oklch(0.34 0.022 62)"
+  },
+  "tonal_ramps": {
+    "ground-dark": [
+      "oklch(0.15 0.022 60)",
+      "oklch(0.26 0.022 60)",
+      "oklch(0.37 0.022 60)",
+      "oklch(0.48 0.022 60)",
+      "oklch(0.59 0.022 60)",
+      "oklch(0.70 0.022 60)",
+      "oklch(0.82 0.022 60)",
+      "oklch(0.94 0.022 60)"
+    ],
+    "primary-green": [
+      "oklch(0.15 0.085 168)",
+      "oklch(0.26 0.085 168)",
+      "oklch(0.37 0.085 168)",
+      "oklch(0.48 0.085 168)",
+      "oklch(0.59 0.085 168)",
+      "oklch(0.70 0.085 168)",
+      "oklch(0.82 0.085 168)",
+      "oklch(0.94 0.085 168)"
+    ],
+    "honey": [
+      "oklch(0.15 0.115 75)",
+      "oklch(0.26 0.115 75)",
+      "oklch(0.37 0.115 75)",
+      "oklch(0.48 0.115 75)",
+      "oklch(0.59 0.115 75)",
+      "oklch(0.70 0.115 75)",
+      "oklch(0.82 0.115 75)",
+      "oklch(0.94 0.115 75)"
+    ],
+    "coral": [
+      "oklch(0.15 0.16 32)",
+      "oklch(0.26 0.16 32)",
+      "oklch(0.37 0.16 32)",
+      "oklch(0.48 0.16 32)",
+      "oklch(0.59 0.16 32)",
+      "oklch(0.70 0.16 32)",
+      "oklch(0.82 0.16 32)",
+      "oklch(0.94 0.16 32)"
+    ],
+    "cream-text": [
+      "oklch(0.15 0.012 75)",
+      "oklch(0.26 0.012 75)",
+      "oklch(0.37 0.012 75)",
+      "oklch(0.48 0.012 75)",
+      "oklch(0.59 0.012 75)",
+      "oklch(0.70 0.012 75)",
+      "oklch(0.82 0.012 75)",
+      "oklch(0.94 0.012 75)"
+    ],
+    "page-light": [
+      "oklch(0.15 0.012 80)",
+      "oklch(0.26 0.012 80)",
+      "oklch(0.37 0.012 80)",
+      "oklch(0.48 0.012 80)",
+      "oklch(0.59 0.012 80)",
+      "oklch(0.70 0.012 80)",
+      "oklch(0.82 0.012 80)",
+      "oklch(0.94 0.012 80)"
+    ],
+    "ink-light": [
+      "oklch(0.15 0.018 60)",
+      "oklch(0.26 0.018 60)",
+      "oklch(0.37 0.018 60)",
+      "oklch(0.48 0.018 60)",
+      "oklch(0.59 0.018 60)",
+      "oklch(0.70 0.018 60)",
+      "oklch(0.82 0.018 60)",
+      "oklch(0.94 0.018 60)"
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "display": {
+        "family": "Petrona",
+        "category": "humanist-serif",
+        "source": "Google Fonts",
+        "fallback": "Georgia, 'Times New Roman', serif",
+        "weights": [400, 500, 600, 700],
+        "italic": true,
+        "purpose": "The brand voice. Hero headlines, the verify verdict, section and card titles. A person speaking."
+      },
+      "body": {
+        "family": "Hanken Grotesk",
+        "category": "humanist-sans",
+        "source": "Google Fonts",
+        "fallback": "system-ui, sans-serif",
+        "weights": [400, 500, 600, 700, 800],
+        "italic": false,
+        "purpose": "All reading copy, leads, labels. What a scared founder reads to calm down."
+      },
+      "mono": {
+        "family": "Spline Sans Mono",
+        "category": "humanist-monospace",
+        "source": "Google Fonts",
+        "fallback": "ui-monospace, 'SF Mono', monospace",
+        "weights": [400, 500, 600],
+        "italic": false,
+        "purpose": "On-chain data only: addresses, hashes, timestamps, parameters, block numbers. The literal, inspectable truth."
+      }
+    },
+    "size_scale": {
+      "display": "clamp(2.6rem, 6vw, 5rem)",
+      "headline": "clamp(1.9rem, 3.4vw, 3rem)",
+      "title": "clamp(1.3rem, 1.8vw, 1.6rem)",
+      "body-lead": "clamp(1.25rem, 1.6vw, 1.5rem)",
+      "body": "clamp(1.0625rem, 1.1vw, 1.1875rem)",
+      "label": "0.8125rem",
+      "mono": "0.9375rem"
+    },
+    "line_heights": {
+      "display": 1.04,
+      "headline": 1.12,
+      "title": 1.2,
+      "body-lead": 1.5,
+      "body": 1.65,
+      "label": 1.3,
+      "mono": 1.45
+    }
+  },
+  "shadows": [
+    {
+      "name": "resting-soft",
+      "value": "0 2px 8px oklch(0.15 0.02 58 / 0.10)",
+      "purpose": "Default warm contact shadow for cards and panels at rest. Grounds surfaces; they do not float."
+    },
+    {
+      "name": "raised",
+      "value": "0 8px 24px oklch(0.15 0.02 58 / 0.14)",
+      "purpose": "Soft warm lift for the verify token panel, pricing cards, and dashboard tiles."
+    },
+    {
+      "name": "seated",
+      "value": "0 14px 36px oklch(0.13 0.02 56 / 0.20)",
+      "purpose": "Signature depth for the shield-seal and verdict block at the moment the vault-click resolves; something heavy settling securely."
+    },
+    {
+      "name": "focus-ring",
+      "value": "0 0 0 3px oklch(0.62 0.085 168 / 0.45)",
+      "purpose": "Warm green-teal focus ring on interactive controls. Never default blue, never coral."
+    }
+  ],
+  "motion": {
+    "durations": {
+      "fast": "150ms",
+      "standard": "250ms",
+      "deliberate": "400ms"
+    },
+    "easings": {
+      "ease-out-soft": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "ease-vault": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "notes": "Calm and earned. ease-out-soft is the default for state and reveals (250 to 450ms). ease-vault drives the signature verification reveal and shield-seal seating (a gentle 0.98 to 1.0 scale, brief warm-green glow, no bounce, no overshoot). prefers-reduced-motion renders directly to seated states. Animate transform and opacity only, never layout properties."
+  },
+  "breakpoints": {
+    "narrow": 375,
+    "mid": 834,
+    "wide": 1440
+  },
+  "extensions": {
+    "colorMeta": {
+      "ground-dark": { "role": "neutral", "displayName": "Ground Dark (safe-room dark)", "canonical": "oklch(0.21 0.022 60)", "hexApprox": "#20160e", "tonalRamp": ["oklch(0.15 0.022 60)", "oklch(0.26 0.022 60)", "oklch(0.37 0.022 60)", "oklch(0.48 0.022 60)", "oklch(0.59 0.022 60)", "oklch(0.70 0.022 60)", "oklch(0.82 0.022 60)", "oklch(0.94 0.022 60)"] },
+      "primary-green": { "role": "primary", "displayName": "Protective Green-Teal", "canonical": "oklch(0.62 0.085 168)", "hexApprox": "#4d977c", "tonalRamp": ["oklch(0.15 0.085 168)", "oklch(0.26 0.085 168)", "oklch(0.37 0.085 168)", "oklch(0.48 0.085 168)", "oklch(0.59 0.085 168)", "oklch(0.70 0.085 168)", "oklch(0.82 0.085 168)", "oklch(0.94 0.085 168)"] },
+      "honey": { "role": "secondary", "displayName": "Honey", "canonical": "oklch(0.78 0.115 75)", "hexApprox": "#e2ac5e", "tonalRamp": ["oklch(0.15 0.115 75)", "oklch(0.26 0.115 75)", "oklch(0.37 0.115 75)", "oklch(0.48 0.115 75)", "oklch(0.59 0.115 75)", "oklch(0.70 0.115 75)", "oklch(0.82 0.115 75)", "oklch(0.94 0.115 75)"] },
+      "coral": { "role": "tertiary", "displayName": "Coral (danger only)", "canonical": "oklch(0.60 0.16 32)", "hexApprox": "#ce533e", "tonalRamp": ["oklch(0.15 0.16 32)", "oklch(0.26 0.16 32)", "oklch(0.37 0.16 32)", "oklch(0.48 0.16 32)", "oklch(0.59 0.16 32)", "oklch(0.70 0.16 32)", "oklch(0.82 0.16 32)", "oklch(0.94 0.16 32)"] },
+      "cream-text": { "role": "neutral", "displayName": "Cream Text", "canonical": "oklch(0.94 0.012 75)", "hexApprox": "#f0eae3", "tonalRamp": ["oklch(0.15 0.012 75)", "oklch(0.26 0.012 75)", "oklch(0.37 0.012 75)", "oklch(0.48 0.012 75)", "oklch(0.59 0.012 75)", "oklch(0.70 0.012 75)", "oklch(0.82 0.012 75)", "oklch(0.94 0.012 75)"] },
+      "page-light": { "role": "neutral", "displayName": "Page Light (clay-cream paper)", "canonical": "oklch(0.96 0.012 80)", "hexApprox": "#f6f1e9", "tonalRamp": ["oklch(0.15 0.012 80)", "oklch(0.26 0.012 80)", "oklch(0.37 0.012 80)", "oklch(0.48 0.012 80)", "oklch(0.59 0.012 80)", "oklch(0.70 0.012 80)", "oklch(0.82 0.012 80)", "oklch(0.94 0.012 80)"] },
+      "ink-light": { "role": "neutral", "displayName": "Ink Light (warm near-black)", "canonical": "oklch(0.26 0.018 60)", "hexApprox": "#2b221b", "tonalRamp": ["oklch(0.15 0.018 60)", "oklch(0.26 0.018 60)", "oklch(0.37 0.018 60)", "oklch(0.48 0.018 60)", "oklch(0.59 0.018 60)", "oklch(0.70 0.018 60)", "oklch(0.82 0.018 60)", "oklch(0.94 0.018 60)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Petrona)", "purpose": "Hero headlines and the verify verdict. Serif, the brand voice." },
+      "body": { "displayName": "Body (Hanken Grotesk)", "purpose": "All reading copy; measure 62 to 70ch." },
+      "mono": { "displayName": "Mono / Data (Spline Sans Mono)", "purpose": "On-chain data only; never the brand voice." }
+    },
+    "shadows": [
+      { "name": "resting-soft", "value": "0 2px 8px oklch(0.15 0.02 58 / 0.10)", "purpose": "Default warm contact shadow at rest." },
+      { "name": "raised", "value": "0 8px 24px oklch(0.15 0.02 58 / 0.14)", "purpose": "Lift for proof panels and pricing cards." },
+      { "name": "seated", "value": "0 14px 36px oklch(0.13 0.02 56 / 0.20)", "purpose": "Signature vault-seating depth." },
+      { "name": "focus-ring", "value": "0 0 0 3px oklch(0.62 0.085 168 / 0.45)", "purpose": "Warm green focus ring." }
+    ],
+    "motion": [
+      { "name": "duration-fast", "value": "150ms", "purpose": "Hover and small state changes." },
+      { "name": "duration-standard", "value": "250ms", "purpose": "Default reveals and transitions." },
+      { "name": "duration-deliberate", "value": "400ms", "purpose": "The vault-click reveal and shield-seal seating." },
+      { "name": "ease-out-soft", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default calm ease-out, no bounce." },
+      { "name": "ease-vault", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The signature vault-seating ease." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "375px" },
+      { "name": "mid", "value": "834px" },
+      { "name": "wide", "value": "1440px" }
+    ]
+  },
+  "component_snippets": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The forward-moving CTA. Deep green pill with a cream label; warms to brighter green on hover.",
+      "html": "<button class=\"ds-btn-primary\">Start my launch</button>",
+      "css": ".ds-btn-primary { font-family: 'Hanken Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 1rem; color: oklch(0.94 0.012 75); background: oklch(0.48 0.075 168); padding: 16px 32px; border: none; border-radius: 9999px; cursor: pointer; transition: background 150ms cubic-bezier(0.22,1,0.36,1), color 150ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { background: oklch(0.62 0.085 168); color: oklch(0.21 0.022 60); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px oklch(0.62 0.085 168 / 0.45); }"
+    },
+    {
+      "name": "Verification Badge (clear)",
+      "kind": "chip",
+      "refersTo": "badge-clear",
+      "description": "The all-clear state. Soft-green pill with a check icon plus a text label; state is never color alone.",
+      "html": "<span class=\"ds-badge-clear\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>All clear</span>",
+      "css": ".ds-badge-clear { display: inline-flex; align-items: center; gap: 6px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.04em; color: oklch(0.21 0.022 60); background: oklch(0.70 0.06 168); padding: 6px 14px; border-radius: 9999px; }"
+    },
+    {
+      "name": "Address Pill (on-chain data)",
+      "kind": "custom",
+      "refersTo": "address-pill",
+      "description": "A checksummed address in warm mono, held in a rounded sunken well with a copy affordance. The literal, inspectable truth, rounded so even the data feels safe.",
+      "html": "<button class=\"ds-address-pill\"><span>0x7A2b...49Ce</span><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg></button>",
+      "css": ".ds-address-pill { display: inline-flex; align-items: center; gap: 8px; font-family: 'Spline Sans Mono', ui-monospace, monospace; font-weight: 500; font-size: 0.9375rem; color: oklch(0.26 0.018 60); background: oklch(0.93 0.013 80); padding: 6px 10px; border: none; border-radius: 10px; cursor: pointer; transition: background 150ms cubic-bezier(0.22,1,0.36,1); } .ds-address-pill:hover { background: oklch(0.985 0.008 85); } .ds-address-pill:focus-visible { outline: none; box-shadow: 0 0 0 3px oklch(0.62 0.085 168 / 0.45); }"
+    },
+    {
+      "name": "Verify Token Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The structured proof panel: a warm rounded container that seats with the signature shadow at the moment the vault-click resolves.",
+      "html": "<article class=\"ds-verify-card\"><h3 class=\"ds-verify-card__verdict\">This token is safe to trust.</h3><p class=\"ds-verify-card__sub\">Nobody, not even the founder, can secretly print more or change the rules.</p></article>",
+      "css": ".ds-verify-card { background: oklch(0.985 0.008 85); color: oklch(0.26 0.018 60); border-radius: 20px; padding: clamp(1.5rem, 2.4vw, 2.5rem); box-shadow: 0 8px 24px oklch(0.15 0.02 58 / 0.14); } .ds-verify-card__verdict { font-family: 'Petrona', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.12; margin: 0 0 0.4em; } .ds-verify-card__sub { font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 1.125rem; line-height: 1.65; color: oklch(0.46 0.016 64); margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The locksmith's quiet back room, where the proof is already on the table.",
+    "overview": "SafeLaunch is the warm, lamp-lit opposite of a crypto casino. The whole system exists to lower one specific person's heart rate: a non-technical, first-time founder, alone on her couch at night, terrified of launching a token and terrified of not launching it. The surfaces feel like a trusted craftsperson's workshop and a private bank's quiet consultation room: deep warm grounds for the emotional rooms (Home, About, Demo), warm clay-cream light for the rooms where you read and inspect proof (Verify, Pricing, How It Works, Start). Heading type is a sturdy humanist serif that feels stamped by a person; corners are generously rounded everywhere because rounded reads as safe and kind. Color is committed, not timid: a warm deep ground, a grown-up protective green-teal that earns its place by being correct rather than loud, a honey-amber for the human moments, and a single warm coral reserved strictly for real danger. One signature moment carries the brand: the verification reveal, where a clean token's checks seat into place like a well-machined vault door easing closed, and the founder finally exhales.",
+    "keyCharacteristics": [
+      "Warm-deep for feeling, warm-light for reading; the theme follows the mood of each surface, both fully designed.",
+      "Generously rounded everywhere (pill buttons, 20px cards, nothing below a 10px floor); the rounding is the brand's primary physical signal.",
+      "A three-voice type system in strict lanes: humanist serif speaks, humanist sans reads, warm mono tells the literal on-chain truth.",
+      "Committed warm palette: deep clay ground, grown-up protective green-teal, honey-amber, and a rare coral that earns its loudness.",
+      "Calm and still by default, with one signature: the vault-click verification reveal that makes a scared person exhale."
+    ],
+    "rules": [
+      { "name": "The Unbroken Warmth Rule", "body": "Every neutral on this site carries a warm hue between 60 and 85 at low chroma, in both themes. If any grey reads slate or blue, it is wrong and it is a send-back. The warmth is the thesis; a single cold grey abandons it.", "section": "colors" },
+      { "name": "The Earned Coral Rule", "body": "Coral appears only where a real danger lives (a caught sniper, a hazard named, the protection-off comparison). It is never a hover, never a stylistic accent, never decoration. Its rarity is exactly what gives the danger states their weight.", "section": "colors" },
+      { "name": "The No-Pure-Extremes Rule", "body": "Pure black (#000) and pure white (#fff) are both forbidden. We use warm near-black (ink-light) and warm clay-cream (page-light, panel-light). Pure black or white reads as default and unconsidered.", "section": "colors" },
+      { "name": "The Three Lanes Rule", "body": "Serif speaks, sans reads, mono tells the literal truth. The serif never does long body copy; the sans never does a hero headline; the mono never does anything except on-chain data. Crossing a lane breaks the system.", "section": "typography" },
+      { "name": "The Mono-Is-An-Instrument Rule", "body": "Monospace is forbidden as the brand voice, as body copy, as labels, or as decoration. It appears only on literal, inspectable on-chain values. Mono used for vibe is costume, and costume is a send-back.", "section": "typography" },
+      { "name": "The Sturdy-Not-Thin Rule", "body": "Display and headline weight floor is 600; body floor is 400. Hairline and thin weights are forbidden as a dominant texture. Thin reads as fragile, and fragile is the enemy of protected and reassured.", "section": "typography" },
+      { "name": "The Grounded-Not-Floating Rule", "body": "Surfaces sit on their background with a soft warm contact shadow; they do not hover, drift, or float on a glow. Backdrop-blur glass, frosted cards, and glowing edges are forbidden.", "section": "elevation" },
+      { "name": "The Warm-Shadow Rule", "body": "Every shadow is tinted warm (hue 56 to 58) and low-opacity, never a neutral or cool grey. A cool or pure-black shadow on this site is a defect.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every neutral warm (hue 60 to 85, low chroma) in both themes; the warmth must be unbroken from the cream text to the deepest shadow.",
+      "Do round everything generously: pill CTAs (9999px), 20px cards, 28px hero containers, 10px floor on even the mono address pills; never go below 10px anywhere.",
+      "Do keep the three type lanes strict: Petrona serif speaks, Hanken Grotesk sans reads, Spline Sans Mono appears only on literal on-chain data.",
+      "Do make the proof genuinely inspectable: real checksummed addresses, working explorer deep links (Etherscan, BscScan, Solscan), real locker details (UNCX, Team Finance), and a real ticking unlock countdown; protect the verify-resolution moment above all.",
+      "Do carry every safety state (clear, partial, danger) with an icon plus a text label plus a shape, not color alone; design the Verify page mobile-first and complete at 375px.",
+      "Do keep motion calm and earned: soft 250 to 450ms reveals, the quiet vault-click as the one signature, the unlock countdown ticking calmly, and full prefers-reduced-motion support."
+    ],
+    "donts": [
+      "Don't use any crypto-casino energy: no neon-green-on-black, no glowing terminal aesthetic, no rocket or moon emojis, no animated coins, and no urgency timers. Instant send-back.",
+      "Don't reach for the Linear / Vercel dark-startup look: no slate-and-glow, no purple-blue gradient hero, no glassy or frosted floating cards on charcoal, no backdrop-blur glass, no glowing edges.",
+      "Don't drift into the four sibling studios: no ink-on-graph-paper datasheet, no certificate ledger, no network-ops field manual, no riso record sleeve, no sharp-cornered spec-sheet rigor, and no mono-as-the-brand-voice. If it could be mistaken for cinnabar, sourcewright, failband, or substrata, it is wrong.",
+      "Don't use padlock clip-art, a stock shield glyph, or fintech-blue trust theater (no navy-and-light-blue bank palette, no suited-handshake imagery); the shield is ours, drawn original.",
+      "Don't ship template or AI-slop tells: no identical three-up feature cards with line icons, no trusted-by logo wall, no body paragraph stuffed into a card, no colored div or broken image where a real motif or photo belongs, and no copy like Empowering your launch journey or the future of safe tokens.",
+      "Don't ever use pure black (#000), pure white (#fff), a cold or blue-grey neutral, hairline or thin type as a dominant texture, geometric-bubbly cute roundness, gradient hero text, gradient-mesh backgrounds, big-gradient stat numbers, centered-everything symmetry, emoji in the UI, or an em dash anywhere."
+    ]
+  }
+}

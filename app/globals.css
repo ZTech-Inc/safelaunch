@@ -1,0 +1,549 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/*
+ ---break---
+ */
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+/* ============================================================
+   SAFELAUNCH DESIGN TOKENS
+   Source: DESIGN.md + .impeccable/design.json
+   Light theme is the default (:root). Dark overrides via [data-theme="dark"].
+   ============================================================ */
+
+:root {
+  /* --- Color: light theme (warm-light surfaces: verify, pricing, how-it-works, start) --- */
+  --color-ground:        oklch(0.96 0.012 80);   /* page-light */
+  --color-panel:         oklch(0.985 0.008 85);  /* panel-light */
+  --color-panel-sunken:  oklch(0.93 0.013 80);   /* panel-light-sunken */
+  --color-text:          oklch(0.26 0.018 60);   /* ink-light */
+  --color-text-muted:    oklch(0.46 0.016 64);   /* ink-light-muted */
+  --color-border:        oklch(0.89 0.012 78);   /* border-light */
+
+  /* --- Color: semantic accent (same in both themes) --- */
+  --color-accent-teal:       oklch(0.62 0.085 168);  /* primary-green */
+  --color-accent-teal-deep:  oklch(0.48 0.075 168);  /* primary-green-deep */
+  --color-accent-teal-soft:  oklch(0.70 0.06 168);   /* primary-green-soft */
+  --color-honey:             oklch(0.78 0.115 75);
+  --color-honey-deep:        oklch(0.62 0.12 70);
+  --color-honey-text:        oklch(0.55 0.115 68);
+  --color-coral:             oklch(0.60 0.16 32);
+  --color-coral-deep:        oklch(0.50 0.155 32);
+  --color-coral-soft:        oklch(0.72 0.12 33);
+
+  /* --- Color: dark palette (referenced in dark theme block below) --- */
+  --color-ground-dark:        oklch(0.21 0.022 60);
+  --color-ground-dark-raised: oklch(0.26 0.024 62);
+  --color-ground-dark-sunken: oklch(0.17 0.020 58);
+  --color-cream-text:         oklch(0.94 0.012 75);
+  --color-cream-text-muted:   oklch(0.74 0.015 72);
+  --color-border-dark:        oklch(0.34 0.022 62);
+
+  /* --- Shadows (warm-tinted, hue 56-58, no cold greys) --- */
+  --shadow-resting-soft: 0 2px 8px oklch(0.15 0.02 58 / 0.10);
+  --shadow-raised:       0 8px 24px oklch(0.15 0.02 58 / 0.14);
+  --shadow-seated:       0 14px 36px oklch(0.13 0.02 56 / 0.20);
+  --shadow-focus-ring:   0 0 0 3px oklch(0.62 0.085 168 / 0.45);
+
+  /* --- Typography scale (fluid clamp()) --- */
+  --font-size-display:    clamp(2.6rem, 6vw, 5rem);
+  --font-size-headline:   clamp(1.9rem, 3.4vw, 3rem);
+  --font-size-title:      clamp(1.3rem, 1.8vw, 1.6rem);
+  --font-size-body-lead:  clamp(1.25rem, 1.6vw, 1.5rem);
+  --font-size-body:       clamp(1.0625rem, 1.1vw, 1.1875rem);
+  --font-size-label:      0.8125rem;
+  --font-size-mono:       0.9375rem;
+
+  --line-height-display:   1.04;
+  --line-height-headline:  1.12;
+  --line-height-title:     1.2;
+  --line-height-body-lead: 1.5;
+  --line-height-body:      1.65;
+  --line-height-label:     1.3;
+  --line-height-mono:      1.45;
+
+  --letter-spacing-display:  -0.01em;
+  --letter-spacing-headline: -0.005em;
+  --letter-spacing-label:    0.04em;
+
+  /* --- Spacing scale (fluid clamp()) --- */
+  --space-3xs: clamp(0.25rem, 0.3vw, 0.375rem);
+  --space-2xs: clamp(0.5rem, 0.6vw, 0.75rem);
+  --space-xs:  clamp(0.75rem, 1vw, 1rem);
+  --space-sm:  clamp(1rem, 1.4vw, 1.5rem);
+  --space-md:  clamp(1.5rem, 2.4vw, 2.5rem);
+  --space-lg:  clamp(2.5rem, 4vw, 4rem);
+  --space-xl:  clamp(4rem, 7vw, 7rem);
+  --space-2xl: clamp(6rem, 10vw, 10rem);
+
+  /* --- Corner-radius scale --- */
+  --radius-floor: 10px;
+  --radius-sm:    12px;
+  --radius-base:  16px;
+  --radius-card:  20px;
+  --radius-hero:  28px;
+  --radius-pill:  9999px;
+
+  /* --- Motion tokens --- */
+  --motion-duration-fast:       150ms;
+  --motion-duration-base:       250ms;
+  --motion-duration-slow:       400ms;
+  --motion-duration-deliberate: 550ms;
+
+  --motion-ease-out:       cubic-bezier(0.33, 0, 0.2, 1);
+  --motion-ease-out-quart: cubic-bezier(0.25, 1, 0.3, 1);
+  --motion-ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Color: semantic state tokens (badge, alert, status) --- */
+  --color-success-subtle:  oklch(0.93 0.025 168);  /* low-chroma green-teal tint */
+  --color-success-text:    oklch(0.33 0.07 168);   /* green-teal dark for small text */
+  --color-success-border:  oklch(0.80 0.055 168);  /* hairline on success subtle */
+
+  --color-warning-subtle:  oklch(0.95 0.04 75);    /* honey-amber pale tint */
+  --color-warning-text:    oklch(0.45 0.10 68);    /* honey-text dark for small text */
+  --color-warning-border:  oklch(0.82 0.09 73);    /* hairline on warning subtle */
+
+  --color-danger-subtle:   oklch(0.94 0.03 32);    /* coral very pale tint */
+  --color-danger-text:     oklch(0.40 0.12 32);    /* coral deep for small text */
+  --color-danger-border:   oklch(0.80 0.10 32);    /* hairline on danger subtle */
+
+  /* --- shadcn compatibility layer (maps to SafeLaunch tokens) --- */
+  --background:         oklch(0.96 0.012 80);
+  --foreground:         oklch(0.26 0.018 60);
+  --card:               oklch(0.985 0.008 85);
+  --card-foreground:    oklch(0.26 0.018 60);
+  --popover:            oklch(0.985 0.008 85);
+  --popover-foreground: oklch(0.26 0.018 60);
+  --primary:            oklch(0.48 0.075 168);
+  --primary-foreground: oklch(0.94 0.012 75);
+  --secondary:          oklch(0.78 0.115 75);
+  --secondary-foreground: oklch(0.21 0.022 60);
+  --muted:              oklch(0.93 0.013 80);
+  --muted-foreground:   oklch(0.46 0.016 64);
+  --accent:             oklch(0.70 0.06 168);
+  --accent-foreground:  oklch(0.21 0.022 60);
+  --destructive:        oklch(0.60 0.16 32);
+  --destructive-foreground: oklch(0.985 0.008 85);
+  --border:             oklch(0.89 0.012 78);
+  --input:              oklch(0.985 0.008 85);
+  --ring:               oklch(0.62 0.085 168);
+  --radius:             16px;
+}
+
+/* ============================================================
+   DARK THEME OVERRIDES
+   Applied via [data-theme="dark"] on <html>
+   Dark surfaces: /, /about, /demo
+   ============================================================ */
+
+[data-theme="dark"] {
+  --color-ground:       oklch(0.21 0.022 60);
+  --color-panel:        oklch(0.26 0.024 62);
+  --color-panel-sunken: oklch(0.17 0.020 58);
+  --color-text:         oklch(0.94 0.012 75);
+  --color-text-muted:   oklch(0.74 0.015 72);
+  --color-border:       oklch(0.34 0.022 62);
+
+  /* shadcn compat in dark */
+  --background:         oklch(0.21 0.022 60);
+  --foreground:         oklch(0.94 0.012 75);
+  --card:               oklch(0.26 0.024 62);
+  --card-foreground:    oklch(0.94 0.012 75);
+  --popover:            oklch(0.26 0.024 62);
+  --popover-foreground: oklch(0.94 0.012 75);
+  --primary:            oklch(0.62 0.085 168);
+  --primary-foreground: oklch(0.21 0.022 60);
+  --secondary:          oklch(0.78 0.115 75);
+  --secondary-foreground: oklch(0.21 0.022 60);
+  --muted:              oklch(0.26 0.024 62);
+  --muted-foreground:   oklch(0.74 0.015 72);
+  --accent:             oklch(0.26 0.024 62);
+  --accent-foreground:  oklch(0.94 0.012 75);
+  --destructive:        oklch(0.60 0.16 32);
+  --destructive-foreground: oklch(0.94 0.012 75);
+  --border:             oklch(0.34 0.022 62);
+  --input:              oklch(0.26 0.024 62);
+  --ring:               oklch(0.62 0.085 168);
+}
+
+/* Keep .dark class for any shadcn components that test for it */
+.dark {
+  --background:         oklch(0.21 0.022 60);
+  --foreground:         oklch(0.94 0.012 75);
+  --card:               oklch(0.26 0.024 62);
+  --card-foreground:    oklch(0.94 0.012 75);
+  --popover:            oklch(0.26 0.024 62);
+  --popover-foreground: oklch(0.94 0.012 75);
+  --primary:            oklch(0.62 0.085 168);
+  --primary-foreground: oklch(0.21 0.022 60);
+  --secondary:          oklch(0.78 0.115 75);
+  --secondary-foreground: oklch(0.21 0.022 60);
+  --muted:              oklch(0.26 0.024 62);
+  --muted-foreground:   oklch(0.74 0.015 72);
+  --accent:             oklch(0.26 0.024 62);
+  --accent-foreground:  oklch(0.94 0.012 75);
+  --destructive:        oklch(0.60 0.16 32);
+  --border:             oklch(0.34 0.022 62);
+  --input:              oklch(0.26 0.024 62);
+  --ring:               oklch(0.62 0.085 168);
+}
+
+/*
+ ---break---
+ */
+@theme inline {
+  /* Font variables (set by next/font in layout.tsx) */
+  --font-heading: var(--font-petrona);
+  --font-sans:    var(--font-hanken);
+  --font-mono:    var(--font-spline-mono);
+
+  /* Color tokens exposed to Tailwind */
+  --color-ground:            var(--color-ground);
+  --color-panel:             var(--color-panel);
+  --color-panel-sunken:      var(--color-panel-sunken);
+  --color-text:              var(--color-text);
+  --color-text-muted:        var(--color-text-muted);
+  --color-border:            var(--color-border);
+  --color-accent-teal:       var(--color-accent-teal);
+  --color-accent-teal-deep:  var(--color-accent-teal-deep);
+  --color-accent-teal-soft:  var(--color-accent-teal-soft);
+  --color-honey:             var(--color-honey);
+  --color-honey-deep:        var(--color-honey-deep);
+  --color-honey-text:        var(--color-honey-text);
+  --color-coral:             var(--color-coral);
+  --color-coral-deep:        var(--color-coral-deep);
+  --color-coral-soft:        var(--color-coral-soft);
+  --color-ground-dark:        var(--color-ground-dark);
+  --color-ground-dark-raised: var(--color-ground-dark-raised);
+  --color-ground-dark-sunken: var(--color-ground-dark-sunken);
+  --color-cream-text:         var(--color-cream-text);
+  --color-cream-text-muted:   var(--color-cream-text-muted);
+  --color-border-dark:        var(--color-border-dark);
+
+  /* shadcn compat */
+  --color-ring:               var(--ring);
+  --color-input:              var(--input);
+  --color-border:             var(--border);
+  --color-destructive:        var(--destructive);
+  --color-accent-foreground:  var(--accent-foreground);
+  --color-accent:             var(--accent);
+  --color-muted-foreground:   var(--muted-foreground);
+  --color-muted:              var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary:          var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary:            var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover:            var(--popover);
+  --color-card-foreground:    var(--card-foreground);
+  --color-card:               var(--card);
+  --color-foreground:         var(--foreground);
+  --color-background:         var(--background);
+
+  /* Radius (shadcn compat) */
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/*
+ ---break---
+ */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-text);
+    font-family: var(--font-sans, system-ui, sans-serif);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+  }
+  html {
+    font-family: var(--font-sans, system-ui, sans-serif);
+  }
+  /* No pure-black or pure-white per design rules */
+}
+
+/* ============================================================
+   HOVER / PRESS UTILITY CLASSES
+   Source: motion-plan.md Section 4 (verbatim implementation)
+   ============================================================ */
+
+@layer utilities {
+  /* Cards, tier cards, verify data cards, dashboard tiles */
+  .hover-lift {
+    transform: translateY(0);
+    box-shadow: var(--shadow-resting-soft);
+    transition:
+      transform var(--motion-duration-base) var(--motion-ease-out-quart),
+      box-shadow var(--motion-duration-base) var(--motion-ease-out-quart);
+  }
+  .hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-raised);
+  }
+  .hover-lift:active {
+    transform: translateY(-1px);
+  }
+  @media (pointer: coarse) {
+    .hover-lift {
+      transition: box-shadow var(--motion-duration-base) var(--motion-ease-out-quart);
+    }
+    .hover-lift:hover {
+      transform: none;
+    }
+  }
+
+  /* Nav links, footer nav links */
+  .hover-shift-color {
+    color: var(--color-text-muted);
+    transition: color var(--motion-duration-fast) var(--motion-ease-out);
+  }
+  .hover-shift-color:hover {
+    color: var(--color-accent-teal);
+  }
+
+  /* Icon buttons, copy-address buttons, theme toggle */
+  .press-scale {
+    transition: transform var(--motion-duration-fast) var(--motion-ease-out);
+  }
+  .press-scale:hover {
+    transform: scale(1.05);
+  }
+  .press-scale:active {
+    transform: scale(0.97);
+  }
+  @media (pointer: coarse) {
+    .press-scale:hover {
+      transform: none;
+    }
+  }
+
+  /* Inline text links, "See a live example" ghost link */
+  .underline-draw {
+    background-image: linear-gradient(var(--color-accent-teal), var(--color-accent-teal));
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    text-decoration: none;
+    transition: background-size var(--motion-duration-base) var(--motion-ease-out);
+  }
+  .underline-draw:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Warm shimmer for skeleton loading cards (hue ~60, never cold).
+     Used by the home testimonials Suspense fallback. */
+  @keyframes home-shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  .home-shimmer {
+    background-image: linear-gradient(
+      100deg,
+      transparent 30%,
+      oklch(0.30 0.022 62 / 0.55) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: home-shimmer 1.4s linear infinite;
+  }
+
+  /* Range slider (max-tx limit on /start step 3). Warm track, green-soft
+     filled progress, 20px thumb with panel fill and a green-deep 2px border. */
+  .sl-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    /* --sl-fill is a 0-100 percentage set inline by the component; the green-soft
+       progress fills from the left to the thumb, with a warm track behind. */
+    background: linear-gradient(
+      to right,
+      var(--color-accent-teal-soft) 0%,
+      var(--color-accent-teal-soft) var(--sl-fill, 0%),
+      var(--color-border) var(--sl-fill, 0%),
+      var(--color-border) 100%
+    );
+    cursor: pointer;
+    outline: none;
+  }
+  .sl-range:focus-visible {
+    box-shadow: var(--shadow-focus-ring);
+  }
+  .sl-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-pill);
+    background: var(--color-panel);
+    border: 2px solid var(--color-accent-teal-deep);
+    box-shadow: var(--shadow-resting-soft);
+    transition: transform var(--motion-duration-fast) var(--motion-ease-out);
+  }
+  .sl-range::-webkit-slider-thumb:active {
+    transform: scale(0.94);
+  }
+  .sl-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-pill);
+    background: var(--color-panel);
+    border: 2px solid var(--color-accent-teal-deep);
+    box-shadow: var(--shadow-resting-soft);
+  }
+  .sl-range::-moz-range-track {
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sl-range::-webkit-slider-thumb {
+      transition: none;
+    }
+  }
+
+  /* One-shot completion state: form submit success, demo finish */
+  @keyframes vault-click {
+    0%   { transform: scale(1); }
+    55%  { transform: scale(1.06); }
+    100% { transform: scale(1.0); }
+  }
+  .vault-click {
+    animation: vault-click 200ms var(--motion-ease-out) 1;
+  }
+
+  /* ============================================================
+     DEMO PAGE CONTROLS (/demo)
+     Warm-rounded range slider + the "Simulating" dot animation.
+     Tokenized; never neon, never a terminal aesthetic.
+     ============================================================ */
+
+  /* Range slider: protective-green filled track, cream pill thumb. */
+  .demo-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 44px; /* full 44px touch target; visual track is centered */
+    background: transparent;
+    cursor: pointer;
+  }
+  .demo-slider:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .demo-slider:focus-visible {
+    outline: none;
+  }
+  /* WebKit track + thumb */
+  .demo-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(
+      to right,
+      var(--color-accent-teal) 0,
+      var(--color-accent-teal) var(--demo-slider-fill, 50%),
+      var(--color-border-dark) var(--demo-slider-fill, 50%),
+      var(--color-border-dark) 100%
+    );
+  }
+  .demo-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -7px; /* center 20px thumb on 6px track */
+    height: 20px;
+    width: 20px;
+    border-radius: var(--radius-pill);
+    background: var(--color-cream-text);
+    box-shadow: var(--shadow-resting-soft);
+    border: none;
+    transition: box-shadow var(--motion-duration-fast) var(--motion-ease-out);
+  }
+  .demo-slider:focus-visible::-webkit-slider-thumb {
+    box-shadow: var(--shadow-focus-ring);
+  }
+  /* Firefox track + thumb */
+  .demo-slider::-moz-range-track {
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-border-dark);
+  }
+  .demo-slider::-moz-range-progress {
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-teal);
+  }
+  .demo-slider::-moz-range-thumb {
+    height: 20px;
+    width: 20px;
+    border-radius: var(--radius-pill);
+    background: var(--color-cream-text);
+    box-shadow: var(--shadow-resting-soft);
+    border: none;
+  }
+  .demo-slider:focus-visible::-moz-range-thumb {
+    box-shadow: var(--shadow-focus-ring);
+  }
+
+  /* "Simulating" honey dots (three cycling), never a spinner. */
+  .demo-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .demo-dots span {
+    display: inline-block;
+    height: 4px;
+    width: 4px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+    opacity: 0.4;
+    animation: demo-dot-pulse 1.05s var(--motion-ease-out) infinite;
+  }
+  .demo-dots span:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+  .demo-dots span:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+  @keyframes demo-dot-pulse {
+    0%,
+    70%,
+    100% {
+      opacity: 0.4;
+      transform: translateY(0);
+    }
+    35% {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+  }
+
+  /* Prefers-reduced-motion: collapse all transition/animation motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hover-lift,
+    .hover-shift-color,
+    .press-scale,
+    .underline-draw {
+      transition: none;
+    }
+    .vault-click {
+      animation: none;
+    }
+    .home-shimmer {
+      animation: none;
+      background-image: none;
+    }
+    .demo-dots span {
+      animation: none;
+      opacity: 0.7;
+    }
+  }
+}
